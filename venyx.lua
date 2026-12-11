@@ -1672,21 +1672,16 @@ do
 			}),
 			utility:Create("TextBox", {
 				Name = "TextBox",
-				BackgroundColor3 = Color3.fromRGB(17, 18, 24),
-				BackgroundTransparency = 0.25,
+				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
-				Position = UDim2.new(1, -66, 0, 5),
-				Size = UDim2.new(0, 56, 0, 18),
+				Position = UDim2.new(1, -74, 0, 6),
+				Size = UDim2.new(0, 64, 0, 16),
 				ZIndex = 3,
 				Font = Enum.Font.GothamSemibold,
 				Text = default or min,
 				TextColor3 = themes.TextColor,
-				TextSize = 11,
-				TextXAlignment = Enum.TextXAlignment.Center
-			}, {
-				utility:Create("UICorner", {
-					CornerRadius = UDim.new(0, 4)
-				})
+				TextSize = 12,
+				TextXAlignment = Enum.TextXAlignment.Right
 			}),
 			utility:Create("TextLabel", {
 				Name = "Slider",
