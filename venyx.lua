@@ -227,7 +227,7 @@ do
 				SliceCenter = Rect.new(4, 4, 296, 296)
 			}, {
 				utility:Create("UICorner", {
-					CornerRadius = UDim.new(0, 8)
+					CornerRadius = UDim.new(0, 4)
 				}),
 				utility:Create("UIStroke", {
 					Name = "MainStroke",
@@ -413,7 +413,7 @@ do
 			ClipsDescendants = true
 		}, {
 			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 6)
+				CornerRadius = UDim.new(0, 4)
 			}),
 			utility:Create("UIStroke", {
 				Name = "SectionStroke",
@@ -492,6 +492,24 @@ do
 					objects[i] = nil -- i can do this because weak tables :D
 				else
 					object[property] = color3
+				end
+			end
+		end
+
+		if self.container and (theme == "LightContrast" or theme == "DarkContrast" or theme == "Accent" or theme == "TextColor" or theme == "Background") then
+			local borderCol = themes.LightContrast:Lerp(themes.TextColor, 0.14)
+			local ctrlBorderCol = themes.DarkContrast:Lerp(themes.TextColor, 0.16)
+			for _, desc in ipairs(self.container:GetDescendants()) do
+				if desc:IsA("UIStroke") then
+					if desc.Name == "MainStroke" or desc.Name == "SectionStroke" then
+						desc.Color = borderCol
+					elseif desc.Name == "ControlStroke" then
+						desc.Color = ctrlBorderCol
+					end
+				elseif desc:IsA("Frame") then
+					if desc.Name == "TopBarDivider" or desc.Name == "SidebarDivider" then
+						desc.BackgroundColor3 = borderCol
+					end
 				end
 			end
 		end
@@ -713,7 +731,7 @@ do
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		}, {
 			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 5)
+				CornerRadius = UDim.new(0, 4)
 			}),
 			utility:Create("UIStroke", {
 				Name = "ControlStroke",
@@ -792,7 +810,7 @@ do
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		},{
 			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 5)
+				CornerRadius = UDim.new(0, 4)
 			}),
 			utility:Create("UIStroke", {
 				Name = "ControlStroke",
@@ -1629,7 +1647,7 @@ do
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		}, {
 			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 5)
+				CornerRadius = UDim.new(0, 4)
 			}),
 			utility:Create("UIStroke", {
 				Name = "ControlStroke",
