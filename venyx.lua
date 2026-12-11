@@ -226,15 +226,23 @@ do
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = Rect.new(4, 4, 296, 296)
 			}, {
-				utility:Create("UICorner", {
-					CornerRadius = UDim.new(0, 4)
-				}),
-				utility:Create("UIStroke", {
-					Name = "MainStroke",
-					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-					Color = Color3.fromRGB(44, 46, 58),
-					Thickness = 1,
-					Transparency = 0.25
+				utility:Create("Frame", {
+					Name = "BorderOverlay",
+					BackgroundTransparency = 1,
+					BorderSizePixel = 0,
+					Size = UDim2.new(1, 0, 1, 0),
+					ZIndex = 6
+				}, {
+					utility:Create("UICorner", {
+						CornerRadius = UDim.new(0, 4)
+					}),
+					utility:Create("UIStroke", {
+						Name = "MainStroke",
+						ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+						Color = Color3.fromRGB(44, 46, 58),
+						Thickness = 1,
+						Transparency = 0.25
+					})
 				}),
 				utility:Create("ImageLabel", {
 					Name = "Glow",
@@ -412,15 +420,23 @@ do
 			SliceCenter = Rect.new(4, 4, 296, 296),
 			ClipsDescendants = true
 		}, {
-			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 4)
-			}),
-			utility:Create("UIStroke", {
-				Name = "SectionStroke",
-				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-				Color = Color3.fromRGB(44, 46, 58),
-				Thickness = 1,
-				Transparency = 0.35
+			utility:Create("Frame", {
+				Name = "BorderOverlay",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.new(1, 0, 1, 0),
+				ZIndex = 4
+			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(0, 4)
+				}),
+				utility:Create("UIStroke", {
+					Name = "SectionStroke",
+					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+					Color = Color3.fromRGB(44, 46, 58),
+					Thickness = 1,
+					Transparency = 0.35
+				})
 			}),
 			utility:Create("Frame", {
 				Name = "Container",
@@ -730,15 +746,23 @@ do
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		}, {
-			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 4)
-			}),
-			utility:Create("UIStroke", {
-				Name = "ControlStroke",
-				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-				Color = Color3.fromRGB(52, 55, 70),
-				Thickness = 1,
-				Transparency = 0.5
+			utility:Create("Frame", {
+				Name = "BorderOverlay",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.new(1, 0, 1, 0),
+				ZIndex = 4
+			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(0, 4)
+				}),
+				utility:Create("UIStroke", {
+					Name = "ControlStroke",
+					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+					Color = Color3.fromRGB(52, 55, 70),
+					Thickness = 1,
+					Transparency = 0.5
+				})
 			}),
 			utility:Create("TextLabel", {
 				Name = "Title",
@@ -757,7 +781,7 @@ do
 		--self:Resize()
 		
 		local text = button.Title
-		local bStroke = button:FindFirstChild("ControlStroke")
+		local bStroke = button:FindFirstChild("ControlStroke", true)
 		button.MouseEnter:Connect(function()
 			if bStroke then utility:Tween(bStroke, {Transparency = 0.15}, 0.12) end
 			utility:Tween(text, {TextTransparency = 0}, 0.12)
@@ -809,15 +833,23 @@ do
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		},{
-			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 4)
-			}),
-			utility:Create("UIStroke", {
-				Name = "ControlStroke",
-				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-				Color = Color3.fromRGB(52, 55, 70),
-				Thickness = 1,
-				Transparency = 0.55
+			utility:Create("Frame", {
+				Name = "BorderOverlay",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.new(1, 0, 1, 0),
+				ZIndex = 4
+			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(0, 4)
+				}),
+				utility:Create("UIStroke", {
+					Name = "ControlStroke",
+					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+					Color = Color3.fromRGB(52, 55, 70),
+					Thickness = 1,
+					Transparency = 0.55
+				})
 			}),
 			utility:Create("TextLabel", {
 				Name = "Title",
@@ -865,7 +897,7 @@ do
 		table.insert(self.modules, toggle)
 		--self:Resize()
 		
-		local tStroke = toggle:FindFirstChild("ControlStroke")
+		local tStroke = toggle:FindFirstChild("ControlStroke", true)
 		toggle.MouseEnter:Connect(function()
 			if tStroke then utility:Tween(tStroke, {Transparency = 0.2}, 0.12) end
 		end)
@@ -1641,15 +1673,23 @@ do
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		}, {
-			utility:Create("UICorner", {
-				CornerRadius = UDim.new(0, 4)
-			}),
-			utility:Create("UIStroke", {
-				Name = "ControlStroke",
-				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-				Color = Color3.fromRGB(52, 55, 70),
-				Thickness = 1,
-				Transparency = 0.55
+			utility:Create("Frame", {
+				Name = "BorderOverlay",
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Size = UDim2.new(1, 0, 1, 0),
+				ZIndex = 4
+			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(0, 4)
+				}),
+				utility:Create("UIStroke", {
+					Name = "ControlStroke",
+					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+					Color = Color3.fromRGB(52, 55, 70),
+					Thickness = 1,
+					Transparency = 0.55
+				})
 			}),
 			utility:Create("TextLabel", {
 				Name = "Title",
