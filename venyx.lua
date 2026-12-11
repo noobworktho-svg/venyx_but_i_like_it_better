@@ -834,31 +834,26 @@ do
 				TextXAlignment = Enum.TextXAlignment.Left,
 				TextTruncate = Enum.TextTruncate.AtEnd
 			}),
-			utility:Create("ImageLabel", {
+			utility:Create("Frame", {
 				Name = "Button",
-				BackgroundTransparency = 1,
+				BackgroundColor3 = themes.LightContrast,
+				BackgroundTransparency = 0,
 				BorderSizePixel = 0,
 				Position = UDim2.new(1, -44, 0.5, -9),
 				Size = UDim2.new(0, 34, 0, 18),
-				ZIndex = 2,
-				Image = "rbxassetid://5028857472",
-				ImageColor3 = themes.LightContrast,
-				ScaleType = Enum.ScaleType.Slice,
-				SliceCenter = Rect.new(2, 2, 298, 298)
+				ZIndex = 2
 			}, {
 				utility:Create("UICorner", {
 					CornerRadius = UDim.new(1, 0)
 				}),
-				utility:Create("ImageLabel", {
+				utility:Create("Frame", {
 					Name = "Frame",
-					BackgroundTransparency = 1,
+					BackgroundColor3 = themes.TextColor,
+					BackgroundTransparency = 0,
+					BorderSizePixel = 0,
 					Position = UDim2.new(0, 2, 0.5, -7),
 					Size = UDim2.new(0, 14, 0, 14),
-					ZIndex = 3,
-					Image = "rbxassetid://5028857472",
-					ImageColor3 = themes.TextColor,
-					ScaleType = Enum.ScaleType.Slice,
-					SliceCenter = Rect.new(2, 2, 298, 298)
+					ZIndex = 3
 				}, {
 					utility:Create("UICorner", {
 						CornerRadius = UDim.new(1, 0)
@@ -1691,44 +1686,43 @@ do
 				ZIndex = 3,
 				Text = "",
 			}, {
-				utility:Create("ImageLabel", {
+				utility:Create("Frame", {
 					Name = "Bar",
 					AnchorPoint = Vector2.new(0, 0.5),
-					BackgroundTransparency = 1,
+					BackgroundColor3 = themes.LightContrast,
+					BackgroundTransparency = 0,
+					BorderSizePixel = 0,
 					Position = UDim2.new(0, 0, 0.5, 0),
 					Size = UDim2.new(1, 0, 0, 4),
-					ZIndex = 3,
-					Image = "rbxassetid://5028857472",
-					ImageColor3 = themes.LightContrast,
-					ScaleType = Enum.ScaleType.Slice,
-					SliceCenter = Rect.new(2, 2, 298, 298)
+					ZIndex = 3
 				}, {
 					utility:Create("UICorner", {
 						CornerRadius = UDim.new(1, 0)
 					}),
-					utility:Create("ImageLabel", {
+					utility:Create("Frame", {
 						Name = "Fill",
-						BackgroundTransparency = 1,
+						BackgroundColor3 = themes.Accent,
+						BackgroundTransparency = 0,
+						BorderSizePixel = 0,
 						Size = UDim2.new(0.8, 0, 1, 0),
-						ZIndex = 3,
-						Image = "rbxassetid://5028857472",
-						ImageColor3 = themes.Accent,
-						ScaleType = Enum.ScaleType.Slice,
-						SliceCenter = Rect.new(2, 2, 298, 298)
+						ZIndex = 3
 					}, {
 						utility:Create("UICorner", {
 							CornerRadius = UDim.new(1, 0)
 						}),
-						utility:Create("ImageLabel", {
+						utility:Create("Frame", {
 							Name = "Circle",
 							AnchorPoint = Vector2.new(0.5, 0.5),
-							BackgroundTransparency = 1,
-							ImageTransparency = 0,
-							ImageColor3 = themes.TextColor,
+							BackgroundColor3 = themes.TextColor,
+							BackgroundTransparency = 0,
+							BorderSizePixel = 0,
 							Position = UDim2.new(1, 0, 0.5, 0),
-							Size = UDim2.new(0, 11, 0, 11),
-							ZIndex = 4,
-							Image = "rbxassetid://4608020054"
+							Size = UDim2.new(0, 10, 0, 10),
+							ZIndex = 4
+						}, {
+							utility:Create("UICorner", {
+								CornerRadius = UDim.new(1, 0)
+							})
 						})
 					})
 				})
@@ -1765,18 +1759,16 @@ do
 
 		slider.MouseButton1Down:Connect(function(input)
 			dragging = true
+			utility:Tween(circle, {Size = UDim2.new(0, 13, 0, 13)}, 0.1)
 			
 			while dragging do
-				utility:Tween(circle, {ImageTransparency = 0}, 0.1)
-				
 				value = self:updateSlider(slider, nil, nil, min, max, value)
 				callback(value)
 				
 				utility:Wait()
 			end
 			
-			wait(0.5)
-			utility:Tween(circle, {ImageTransparency = 1}, 0.2)
+			utility:Tween(circle, {Size = UDim2.new(0, 10, 0, 10)}, 0.15)
 		end)
 		
 		textbox.FocusLost:Connect(function()
