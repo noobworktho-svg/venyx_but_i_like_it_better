@@ -1774,8 +1774,14 @@ do
 		
 		local allowed = {
 			[""] = true,
-			["-"] = true
+			["-"] = true,
+			["."] = true,
+			["-."] = true,
 		}
+		local isDecimal = (default and default % 1 ~= 0) or (min % 1 ~= 0) or (max % 1 ~= 0)
+		if isDecimal then
+			slider:SetAttribute("IsDecimal", true)
+		end
 		
 		local textbox = slider.TextBox
 		local circle = slider.Slider.Bar.Fill.Circle
@@ -1812,19 +1818,35 @@ do
 		end)
 		
 		textbox.FocusLost:Connect(function()
-			if not tonumber(textbox.Text) then
-				value = self:updateSlider(slider, nil, default or min, min, max)
-				callback(value)
+			local num = tonumber(textbox.Text)
+			if not num then
+				value = self:updateSlider(slider, nil, value or default or min, min, max)
+			else
+				num = math.clamp(num, min, max)
+				if isDecimal then
+					num = math.floor(num * 100 + 0.5) / 100
+				else
+					num = math.floor(num + 0.5)
+				end
+				value = self:updateSlider(slider, nil, num, min, max)
 			end
+			callback(value)
 		end)
 		
 		textbox:GetPropertyChangedSignal("Text"):Connect(function()
+			if not textbox:IsFocused() then return end
 			local text = textbox.Text
-			
-			if not allowed[text] and not tonumber(text) then
+			if allowed[text] or text:match("^%-?%d*%.$") then
+				return
+			end
+			local num = tonumber(text)
+			if not num then
 				textbox.Text = text:sub(1, #text - 1)
-			elseif not allowed[text] then	
-				if slider and slider.Parent and slider:FindFirstChild("Slider") then value = self:updateSlider(slider, nil, tonumber(text) or value, min, max) end
+			else
+				num = math.clamp(num, min, max)
+				if slider and slider.Parent and slider:FindFirstChild("Slider") then
+					value = self:updateSlider(slider, nil, num, min, max)
+				end
 				callback(value)
 			end
 		end)
@@ -2223,9 +2245,20 @@ do
 		end
 		
 		percent = math.clamp(percent, 0, 1)
-		value = value or math.floor(min + (max - min) * percent)
+		local isDecimal = (min % 1 ~= 0) or (max % 1 ~= 0) or (slider and slider:GetAttribute("IsDecimal") == true)
+		if not value then
+			local raw = min + (max - min) * percent
+			if isDecimal then
+				value = math.clamp(math.floor(raw * 100 + 0.5) / 100, min, max)
+			else
+				value = math.clamp(math.floor(raw + 0.5), min, max)
+			end
+		end
 		
-		if slider and slider:FindFirstChild("TextBox") then slider.TextBox.Text = value end
+		local tb = slider and slider:FindFirstChild("TextBox")
+		if tb and not tb:IsFocused() then
+			tb.Text = isDecimal and string.format("%.2f", value):gsub("0+$", ""):gsub("%.$", "") or tostring(value)
+		end
 		utility:Tween(bar.Fill, {Size = UDim2.new(percent, 0, 1, 0)}, 0.1)
 		
 		if value ~= lvalue and slider.ImageTransparency == 0 then
