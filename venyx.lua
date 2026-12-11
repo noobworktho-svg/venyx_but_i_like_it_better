@@ -14,12 +14,12 @@ local utility = {}
 -- themes
 local objects = {}
 local themes = {
-	Background = Color3.fromRGB(24, 24, 24), 
+	Background = Color3.fromRGB(17, 18, 22), 
 	Glow = Color3.fromRGB(0, 0, 0), 
-	Accent = Color3.fromRGB(10, 10, 10), 
-	LightContrast = Color3.fromRGB(20, 20, 20), 
-	DarkContrast = Color3.fromRGB(14, 14, 14),  
-	TextColor = Color3.fromRGB(255, 255, 255)
+	Accent = Color3.fromRGB(118, 92, 240), 
+	LightContrast = Color3.fromRGB(24, 25, 32), 
+	DarkContrast = Color3.fromRGB(32, 34, 43),  
+	TextColor = Color3.fromRGB(240, 241, 245)
 }
 
 do
@@ -226,6 +226,16 @@ do
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = Rect.new(4, 4, 296, 296)
 			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(0, 8)
+				}),
+				utility:Create("UIStroke", {
+					Name = "MainStroke",
+					ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+					Color = Color3.fromRGB(44, 46, 58),
+					Thickness = 1,
+					Transparency = 0.25
+				}),
 				utility:Create("ImageLabel", {
 					Name = "Glow",
 					BackgroundTransparency = 1,
@@ -234,6 +244,7 @@ do
 					ZIndex = 0,
 					Image = "rbxassetid://5028857084",
 					ImageColor3 = themes.Glow,
+					ImageTransparency = 0.45,
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(24, 24, 276, 276)
 				}),
@@ -245,22 +256,31 @@ do
 					Size = UDim2.new(0, 126, 1, -38),
 					ZIndex = 3,
 					Image = "rbxassetid://5012534273",
-					ImageColor3 = themes.DarkContrast,
+					ImageColor3 = themes.LightContrast,
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(4, 4, 296, 296)
 				}, {
+					utility:Create("Frame", {
+						Name = "SidebarDivider",
+						BackgroundColor3 = Color3.fromRGB(44, 46, 58),
+						BackgroundTransparency = 0.25,
+						BorderSizePixel = 0,
+						Position = UDim2.new(1, -1, 0, 0),
+						Size = UDim2.new(0, 1, 1, 0),
+						ZIndex = 5
+					}),
 					utility:Create("ScrollingFrame", {
 						Name = "Pages_Container",
 						Active = true,
 						BackgroundTransparency = 1,
-						Position = UDim2.new(0, 0, 0, 10),
-						Size = UDim2.new(1, 0, 1, -20),
+						Position = UDim2.new(0, 6, 0, 8),
+						Size = UDim2.new(1, -12, 1, -16),
 						CanvasSize = UDim2.new(0, 0, 0, 314),
 						ScrollBarThickness = 0
 					}, {
 						utility:Create("UIListLayout", {
 							SortOrder = Enum.SortOrder.LayoutOrder,
-							Padding = UDim.new(0, 10)
+							Padding = UDim.new(0, 4)
 						})
 					})
 				}),
@@ -271,15 +291,24 @@ do
 					Size = UDim2.new(1, 0, 0, 38),
 					ZIndex = 5,
 					Image = "rbxassetid://4595286933",
-					ImageColor3 = themes.Accent,
+					ImageColor3 = themes.LightContrast,
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(4, 4, 296, 296)
 				}, {
+					utility:Create("Frame", {
+						Name = "TopBarDivider",
+						BackgroundColor3 = Color3.fromRGB(44, 46, 58),
+						BackgroundTransparency = 0.2,
+						BorderSizePixel = 0,
+						Position = UDim2.new(0, 0, 1, -1),
+						Size = UDim2.new(1, 0, 0, 1),
+						ZIndex = 6
+					}),
 					utility:Create("TextLabel", { -- title
 						Name = "Title",
 						AnchorPoint = Vector2.new(0, 0.5),
 						BackgroundTransparency = 1,
-						Position = UDim2.new(0, 12, 0, 19),
+						Position = UDim2.new(0, 14, 0, 19),
 						Size = UDim2.new(1, -46, 0, 16),
 						ZIndex = 5,
 						Font = Enum.Font.GothamBold,
@@ -383,13 +412,23 @@ do
 			SliceCenter = Rect.new(4, 4, 296, 296),
 			ClipsDescendants = true
 		}, {
+			utility:Create("UICorner", {
+				CornerRadius = UDim.new(0, 6)
+			}),
+			utility:Create("UIStroke", {
+				Name = "SectionStroke",
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+				Color = Color3.fromRGB(44, 46, 58),
+				Thickness = 1,
+				Transparency = 0.35
+			}),
 			utility:Create("Frame", {
 				Name = "Container",
 				Active = true,
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
-				Position = UDim2.new(0, 8, 0, 8),
-				Size = UDim2.new(1, -16, 1, -16)
+				Position = UDim2.new(0, 10, 0, 8),
+				Size = UDim2.new(1, -20, 1, -16)
 			}, {
 				utility:Create("TextLabel", {
 					Name = "Title",
@@ -405,7 +444,7 @@ do
 				}),
 				utility:Create("UIListLayout", {
 					SortOrder = Enum.SortOrder.LayoutOrder,
-					Padding = UDim.new(0, 4)
+					Padding = UDim.new(0, 5)
 				})
 			})
 		})
@@ -673,16 +712,26 @@ do
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		}, {
+			utility:Create("UICorner", {
+				CornerRadius = UDim.new(0, 5)
+			}),
+			utility:Create("UIStroke", {
+				Name = "ControlStroke",
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+				Color = Color3.fromRGB(52, 55, 70),
+				Thickness = 1,
+				Transparency = 0.5
+			}),
 			utility:Create("TextLabel", {
 				Name = "Title",
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 1, 0),
 				ZIndex = 3,
-				Font = Enum.Font.Gotham,
+				Font = Enum.Font.GothamMedium,
 				Text = title,
 				TextColor3 = themes.TextColor,
 				TextSize = 12,
-				TextTransparency = 0.10000000149012
+				TextTransparency = 0.08
 			})
 		})
 		
@@ -690,6 +739,15 @@ do
 		--self:Resize()
 		
 		local text = button.Title
+		local bStroke = button:FindFirstChild("ControlStroke")
+		button.MouseEnter:Connect(function()
+			if bStroke then utility:Tween(bStroke, {Transparency = 0.15}, 0.12) end
+			utility:Tween(text, {TextTransparency = 0}, 0.12)
+		end)
+		button.MouseLeave:Connect(function()
+			if bStroke then utility:Tween(bStroke, {Transparency = 0.5}, 0.15) end
+			utility:Tween(text, {TextTransparency = 0.08}, 0.15)
+		end)
 		local debounce
 		
 		button.MouseButton1Click:Connect(function()
@@ -733,48 +791,74 @@ do
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		},{
+			utility:Create("UICorner", {
+				CornerRadius = UDim.new(0, 5)
+			}),
+			utility:Create("UIStroke", {
+				Name = "ControlStroke",
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+				Color = Color3.fromRGB(52, 55, 70),
+				Thickness = 1,
+				Transparency = 0.55
+			}),
 			utility:Create("TextLabel", {
 				Name = "Title",
 				AnchorPoint = Vector2.new(0, 0.5),
 				BackgroundTransparency = 1,
-				Position = UDim2.new(0, 10, 0.5, 1),
-				Size = UDim2.new(0.5, 0, 1, 0),
+				Position = UDim2.new(0, 10, 0.5, 0),
+				Size = UDim2.new(1, -60, 1, 0),
 				ZIndex = 3,
 				Font = Enum.Font.Gotham,
 				Text = title,
 				TextColor3 = themes.TextColor,
 				TextSize = 12,
-				TextTransparency = 0.10000000149012,
-				TextXAlignment = Enum.TextXAlignment.Left
+				TextTransparency = 0.08,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd
 			}),
 			utility:Create("ImageLabel", {
 				Name = "Button",
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
-				Position = UDim2.new(1, -50, 0.5, -8),
-				Size = UDim2.new(0, 40, 0, 16),
+				Position = UDim2.new(1, -44, 0.5, -9),
+				Size = UDim2.new(0, 34, 0, 18),
 				ZIndex = 2,
 				Image = "rbxassetid://5028857472",
 				ImageColor3 = themes.LightContrast,
 				ScaleType = Enum.ScaleType.Slice,
 				SliceCenter = Rect.new(2, 2, 298, 298)
 			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(1, 0)
+				}),
 				utility:Create("ImageLabel", {
 					Name = "Frame",
 					BackgroundTransparency = 1,
-					Position = UDim2.new(0, 2, 0.5, -6),
-					Size = UDim2.new(1, -22, 1, -4),
-					ZIndex = 2,
+					Position = UDim2.new(0, 2, 0.5, -7),
+					Size = UDim2.new(0, 14, 0, 14),
+					ZIndex = 3,
 					Image = "rbxassetid://5028857472",
 					ImageColor3 = themes.TextColor,
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(2, 2, 298, 298)
+				}, {
+					utility:Create("UICorner", {
+						CornerRadius = UDim.new(1, 0)
+					})
 				})
 			})
 		})
 		
 		table.insert(self.modules, toggle)
 		--self:Resize()
+		
+		local tStroke = toggle:FindFirstChild("ControlStroke")
+		toggle.MouseEnter:Connect(function()
+			if tStroke then utility:Tween(tStroke, {Transparency = 0.2}, 0.12) end
+		end)
+		toggle.MouseLeave:Connect(function()
+			if tStroke then utility:Tween(tStroke, {Transparency = 0.55}, 0.15) end
+		end)
 		
 		local active = default
 		self:updateToggle(toggle, nil, active)
@@ -1537,44 +1621,60 @@ do
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Position = UDim2.new(0.292817682, 0, 0.299145311, 0),
-			Size = UDim2.new(1, 0, 0, 50),
+			Size = UDim2.new(1, 0, 0, 48),
 			ZIndex = 2,
 			Image = "rbxassetid://5028857472",
 			ImageColor3 = themes.DarkContrast,
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(2, 2, 298, 298)
 		}, {
+			utility:Create("UICorner", {
+				CornerRadius = UDim.new(0, 5)
+			}),
+			utility:Create("UIStroke", {
+				Name = "ControlStroke",
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+				Color = Color3.fromRGB(52, 55, 70),
+				Thickness = 1,
+				Transparency = 0.55
+			}),
 			utility:Create("TextLabel", {
 				Name = "Title",
 				BackgroundTransparency = 1,
 				Position = UDim2.new(0, 10, 0, 6),
-				Size = UDim2.new(0.5, 0, 0, 16),
+				Size = UDim2.new(1, -80, 0, 16),
 				ZIndex = 3,
 				Font = Enum.Font.Gotham,
 				Text = title,
 				TextColor3 = themes.TextColor,
 				TextSize = 12,
-				TextTransparency = 0.10000000149012,
-				TextXAlignment = Enum.TextXAlignment.Left
+				TextTransparency = 0.08,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd
 			}),
 			utility:Create("TextBox", {
 				Name = "TextBox",
-				BackgroundTransparency = 1,
+				BackgroundColor3 = Color3.fromRGB(17, 18, 24),
+				BackgroundTransparency = 0.25,
 				BorderSizePixel = 0,
-				Position = UDim2.new(1, -30, 0, 6),
-				Size = UDim2.new(0, 20, 0, 16),
+				Position = UDim2.new(1, -66, 0, 5),
+				Size = UDim2.new(0, 56, 0, 18),
 				ZIndex = 3,
 				Font = Enum.Font.GothamSemibold,
 				Text = default or min,
 				TextColor3 = themes.TextColor,
-				TextSize = 12,
-				TextXAlignment = Enum.TextXAlignment.Right
+				TextSize = 11,
+				TextXAlignment = Enum.TextXAlignment.Center
+			}, {
+				utility:Create("UICorner", {
+					CornerRadius = UDim.new(0, 4)
+				})
 			}),
 			utility:Create("TextLabel", {
 				Name = "Slider",
 				BackgroundTransparency = 1,
-				Position = UDim2.new(0, 10, 0, 28),
-				Size = UDim2.new(1, -20, 0, 16),
+				Position = UDim2.new(0, 10, 0, 27),
+				Size = UDim2.new(1, -20, 0, 14),
 				ZIndex = 3,
 				Text = "",
 			}, {
@@ -1590,25 +1690,31 @@ do
 					ScaleType = Enum.ScaleType.Slice,
 					SliceCenter = Rect.new(2, 2, 298, 298)
 				}, {
+					utility:Create("UICorner", {
+						CornerRadius = UDim.new(1, 0)
+					}),
 					utility:Create("ImageLabel", {
 						Name = "Fill",
 						BackgroundTransparency = 1,
 						Size = UDim2.new(0.8, 0, 1, 0),
 						ZIndex = 3,
 						Image = "rbxassetid://5028857472",
-						ImageColor3 = themes.TextColor,
+						ImageColor3 = themes.Accent,
 						ScaleType = Enum.ScaleType.Slice,
 						SliceCenter = Rect.new(2, 2, 298, 298)
 					}, {
+						utility:Create("UICorner", {
+							CornerRadius = UDim.new(1, 0)
+						}),
 						utility:Create("ImageLabel", {
 							Name = "Circle",
 							AnchorPoint = Vector2.new(0.5, 0.5),
 							BackgroundTransparency = 1,
-							ImageTransparency = 1.000,
+							ImageTransparency = 0,
 							ImageColor3 = themes.TextColor,
 							Position = UDim2.new(1, 0, 0.5, 0),
-							Size = UDim2.new(0, 10, 0, 10),
-							ZIndex = 3,
+							Size = UDim2.new(0, 11, 0, 11),
+							ZIndex = 4,
 							Image = "rbxassetid://4608020054"
 						})
 					})
@@ -1966,8 +2072,8 @@ do
 		toggle = self:getModule(toggle)
 		
 		local position = {
-			In = UDim2.new(0, 2, 0.5, -6),
-			Out = UDim2.new(0, 20, 0.5, -6)
+			In = UDim2.new(0, 2, 0.5, -7),
+			Out = UDim2.new(0, 18, 0.5, -7)
 		}
 		
 		local frame = toggle.Button.Frame
@@ -1978,15 +2084,9 @@ do
 		end
 		
 		utility:Tween(frame, {
-			Size = UDim2.new(1, -22, 1, -9),
-			Position = position[value] + UDim2.new(0, 0, 0, 2.5)
-		}, 0.2)
-		
-		wait(0.1)
-		utility:Tween(frame, {
-			Size = UDim2.new(1, -22, 1, -4),
+			Size = UDim2.new(0, 14, 0, 14),
 			Position = position[value]
-		}, 0.1)
+		}, 0.14)
 	end
 	
 	function section:updateTextbox(textbox, title, value)
